@@ -19,6 +19,7 @@ import { RemoteDialog } from "./remote-dialog";
 import { AgentLinkDialog } from "./agent-link-dialog";
 import { TasksDialog } from "./tasks-dialog";
 import { UpdateDialog } from "./update-dialog";
+import { UpdateBanner } from "./update-banner";
 import { openPanel, useUi } from "./store";
 import { Sidebar } from "./sidebar";
 
@@ -61,6 +62,7 @@ function App() {
       <BudgetsDialog open={s.budgets} onOpenChange={(budgets) => set({ budgets })} />
       <RemoteDialog open={s.remote} onOpenChange={(remote) => set({ remote })} />
       <UpdateDialog open={s.update} onOpenChange={(update) => set({ update })} />
+      <UpdateBanner onOpen={() => set({ update: true })} />
       <ConnectorsDialog open={s.connectors} onOpenChange={(connectors) => set({ connectors })} />
       <SkillsDialog open={s.skills} onOpenChange={(skills) => set({ skills })} />
       <UsageDialog open={s.usage} onOpenChange={(usage) => set({ usage })} />
