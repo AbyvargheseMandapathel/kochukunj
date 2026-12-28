@@ -198,3 +198,9 @@ figcaption { margin-top: .5rem; font-size: .95rem; color: var(--soft); }
 .trouble th, .trouble td { text-align: left; vertical-align: top; padding: .8rem .6rem; border-top: 1px solid #e7dcc6; }
 .trouble tbody th { font-weight: 600; width: 38%; }
 @media (max-width: 640px) { .step { grid-template-columns: minmax(0, 1fr); gap: .75rem; } .trouble thead { display: none; } .trouble table, .trouble tbody, .trouble tr, .trouble th, .trouble td { display: block; min-width: 0; } .trouble tbody th { width: auto; padding-bottom: 0; } .trouble td { border-top: 0; padding-top: .3rem; } .nav nav .nav-link { display: none; } }
+.guide-list { list-style: none; padding: 0 !important; display: grid; gap: 1.25rem; }
+.guide-list a { display: block; padding: 1.5rem 1.75rem; border-radius: 20px; background: #fff; text-decoration: none; box-shadow: 0 1px 0 #e7dcc6; transition: transform .15s, box-shadow .15s; }
+.guide-list a:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgb(28 26 44 / .12); }
+.guide-list h2 { margin: .35rem 0 .5rem; }
+.guide-card-kicker { font-size: .95rem; color: var(--soft); }
+.guide-card-go { display: inline-block; margin-top: .5rem; font-weight: 700; color: var(--red); }

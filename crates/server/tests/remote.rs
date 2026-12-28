@@ -57,7 +57,8 @@ impl T {
 async fn sign_in_pair_list_revoke_sign_out() {
     let t = setup().await;
     let (_, s) = t.call("GET", "/api/remote/status", json!(null)).await;
-    assert_eq!((s["signed_in"].as_bool(), s["configured"].as_bool()), (Some(false), Some(false)));
+    // Configured from the start: the public servers at kochukunj.com are the default.
+    assert_eq!((s["signed_in"].as_bool(), s["configured"].as_bool()), (Some(false), Some(true)));
 
     t.sign_in().await;
     t.wait_online().await;
@@ -104,9 +105,7 @@ async fn sign_in_pair_list_revoke_sign_out() {
 #[tokio::test]
 async fn bad_input_is_refused_with_clear_messages() {
     let t = setup().await;
-    let (st, m) = t.call("POST", "/api/remote/signin/start", json!({"email": "me@example.com"})).await;
-    assert_eq!(st, 400);
-    assert!(m.as_str().unwrap().contains("addresses"));
+    // No "addresses missing" case: the public servers at kochukunj.com are the default, and tests must never reach them.
     assert_eq!(t.call("POST", "/api/remote/signin/start", json!({"email": "x@y.z", "account_url": "ftp://nope", "signal_url": "ws://x"})).await.0, 400);
     assert_eq!(t.call("POST", "/api/remote/signin/start", json!({"email": "x@y.z", "account_url": t.acct, "signal_url": "http://not-a-websocket"})).await.0, 400);
     assert_eq!(t.call("POST", "/api/remote/signin/start", json!({"email": "no-at-sign", "account_url": t.acct, "signal_url": t.sig})).await.0, 400);

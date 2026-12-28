@@ -14,6 +14,10 @@ type Res<T> = Result<T, (StatusCode, String)>;
 fn bad<T>(m: &str) -> Res<T> { Err((StatusCode::BAD_REQUEST, m.into())) }
 fn ierr(e: impl std::fmt::Display) -> (StatusCode, String) { (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()) }
 
+/// Public KochuKunj Remote servers, used unless the user picks others (Menu, Pair phone, Server addresses).
+pub const DEFAULT_ACCOUNT_URL: &str = "https://account.kochukunj.com";
+pub const DEFAULT_SIGNAL_URL: &str = "wss://signal.kochukunj.com/signal";
+
 pub struct Remote { rt: App, api: Router, task: Mutex<Option<tokio::task::JoinHandle<()>>>, status: Status }
 
 impl Remote {
@@ -35,9 +39,13 @@ impl Remote {
         *self.status.lock().unwrap() = LinkStatus::Offline { error: String::new() };
     }
 
+    /// The KochuKunj Remote servers: a saved choice, then the environment, then the public ones at kochukunj.com,
+    /// so pairing a phone works with no set-up. They only pass encrypted traffic along.
     fn urls(&self) -> (String, String) {
-        let get = |k: &str, env: &str| self.rt.store.setting(k).or_else(|| std::env::var(env).ok()).unwrap_or_default();
-        (get("remote.account_url", "KOCHUKUNJ_ACCOUNT_URL"), get("remote.signal_url", "KOCHUKUNJ_SIGNAL_URL"))
+        let get = |k: &str, env: &str, default: &str| self.rt.store.setting(k)
+            .or_else(|| std::env::var(env).ok()).filter(|v| !v.is_empty()).unwrap_or_else(|| default.into());
+        (get("remote.account_url", "KOCHUKUNJ_ACCOUNT_URL", DEFAULT_ACCOUNT_URL),
+         get("remote.signal_url", "KOCHUKUNJ_SIGNAL_URL", DEFAULT_SIGNAL_URL))
     }
 
     fn config(&self) -> Option<Config> {
