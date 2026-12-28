@@ -3,10 +3,11 @@
 #   domains:  account -> https://account.kochukunj.com   signal -> https://signal.kochukunj.com
 #   env:      KOCHUKUNJ_INTERNAL_TOKEN, RESEND_API_KEY, KOCHUKUNJ_MAIL_FROM,
 #             KOCHUKUNJ_TURN_SECRET, KOCHUKUNJ_TURN_URLS, TURN_DOMAIN, TURN_PUBLIC_IP
+# Coolify runs Compose from the repository root (Base Directory /), so build paths start there.
 # TURN uses the host network: open 3478 (UDP and TCP) and 49160-49999 (UDP) on the server's firewall.
 services:
   account:
-    build: { context: .., dockerfile: deploy/Dockerfile, target: account }
+    build: { context: ., dockerfile: deploy/Dockerfile, target: account }
     restart: unless-stopped
     expose: ["8788"]
     environment:
@@ -19,7 +20,7 @@ services:
       KOCHUKUNJ_FCM_SERVICE_ACCOUNT: ${KOCHUKUNJ_FCM_SERVICE_ACCOUNT:-}
     volumes: [account-data:/data]
   signal:
-    build: { context: .., dockerfile: deploy/Dockerfile, target: signal }
+    build: { context: ., dockerfile: deploy/Dockerfile, target: signal }
     restart: unless-stopped
     expose: ["8789"]
     environment:
