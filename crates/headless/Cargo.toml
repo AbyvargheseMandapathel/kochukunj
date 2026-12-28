@@ -1,6 +1,6 @@
 [package]
 name = "kochukunj-headless"
-version = "0.2.2"
+version = "0.2.3"
 edition = "2024"
 license.workspace = true
 description = "KochuKunj without a window: a background service for Linux servers and VMs, controlled from the phone app"

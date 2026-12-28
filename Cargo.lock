@@ -2368,7 +2368,7 @@ dependencies = [
 
 [[package]]
 name = "kochukunj-account"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -2386,7 +2386,7 @@ dependencies = [
 
 [[package]]
 name = "kochukunj-audit"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "serde",
  "serde_json",
@@ -2395,7 +2395,7 @@ dependencies = [
 
 [[package]]
 name = "kochukunj-core"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2416,7 +2416,7 @@ dependencies = [
 
 [[package]]
 name = "kochukunj-desktop"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2434,7 +2434,7 @@ dependencies = [
 
 [[package]]
 name = "kochukunj-headless"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "anyhow",
  "kochukunj-server",
@@ -2447,7 +2447,7 @@ dependencies = [
 
 [[package]]
 name = "kochukunj-policy"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "serde",
  "sha2 0.10.9",
@@ -2455,7 +2455,7 @@ dependencies = [
 
 [[package]]
 name = "kochukunj-remote"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -2474,7 +2474,7 @@ dependencies = [
 
 [[package]]
 name = "kochukunj-remote-host"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2504,7 +2504,7 @@ dependencies = [
 
 [[package]]
 name = "kochukunj-server"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "anyhow",
  "axum",
@@ -2528,7 +2528,7 @@ dependencies = [
 
 [[package]]
 name = "kochukunj-signal"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "anyhow",
  "axum",
@@ -2549,7 +2549,7 @@ dependencies = [
 
 [[package]]
 name = "kochukunj-vault"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
  "aes-gcm",
  "argon2",
