@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run KochuKunj in the cloud with Instabox: step-by-step guide</title>
+<meta name="description" content="Set up KochuKunj on a free Instabox cloud computer in about 15 minutes. Every step explained, with real screenshots. No coding needed.">
+<link rel="canonical" href="https://kochukunj.com/guides/instabox/">
+<meta name="theme-color" content="#d92638">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="KochuKunj">
+<meta property="og:url" content="https://kochukunj.com/guides/instabox/">
+<meta property="og:title" content="Run KochuKunj in the cloud with Instabox">
+<meta property="og:description" content="Every step explained, with real screenshots. No coding needed.">
+<meta property="og:image" content="https://kochukunj.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/BalooChettan2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<div class="guide-hero">
+  <header class="nav wrap">
+    <a class="brand" href="/"><img src="/logo.svg" width="36" height="36" alt="">KochuKunj</a>
+    <nav aria-label="Main">
+      <a class="nav-link" href="/#features">Features</a>
+      <a class="nav-link" href="/#github">GitHub</a>
+      <a class="btn btn-small" href="/#download">Download</a>
+    </nav>
+  </header>
+  <div class="wrap guide-intro">
+    <p class="eyebrow">Guide · No coding needed</p>
+    <h1 class="guide-title">Run KochuKunj in the cloud with Instabox</h1>
+    <p>KochuKunj runs on a free cloud computer instead of your laptop, and you use it from your browser. Your agents keep their work even when your laptop is closed.</p>
+    <ul class="facts"><li>⏱ About 15 minutes</li><li>💸 Free plan (a card is needed, not charged)</li><li>🖥 Windows, Mac or Linux</li></ul>
+  </div>
+</div>
+
+<main id="main" class="wrap guide-main">
+  <section class="before">
+    <h2>Before you start, you need</h2>
+    <ul>
+      <li><b>A computer</b> with Windows, macOS or Linux, and internet.</li>
+      <li><b>A bank card</b>, which Instabox asks for even on the free plan. It isn't charged.</li>
+      <li><b>An AI key</b> from Anthropic, OpenAI or Google Gemini. You'll add it at step 7.</li>
+    </ul>
+  </section>
+
+  <ol class="steps">
+<li class="step" id="step-1"><div class="num" aria-hidden="true">1</div><div class="step-body"><h2>Install Node.js on your computer</h2><p>Instabox's tool needs a free program called Node.js.</p>
+<ol><li>Go to <a href="https://nodejs.org">nodejs.org</a>.</li><li>Download the version marked <b>LTS</b>.</li><li>Open the downloaded file and click <b>Next</b> or <b>Continue</b> until it finishes, keeping all the default choices.</li><li><b>Restart your computer.</b></li></ol></div></li>
+<li class="step" id="step-2"><div class="num" aria-hidden="true">2</div><div class="step-body"><h2>Open a terminal</h2><p>A terminal is a window where you type commands. Every computer has one.</p>
+<ul><li><b>Windows:</b> press <kbd>Start</kbd>, type <code>PowerShell</code>, and open <b>Windows PowerShell</b>.</li><li><b>Mac:</b> press <kbd>Cmd</kbd> + <kbd>Space</kbd>, type <code>Terminal</code>, and press <kbd>Enter</kbd>.</li><li><b>Linux:</b> open the <b>Terminal</b> app. <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd> works on most systems.</li></ul>
+<p class="tip"><b>How to run a command:</b> press <b>Copy</b> next to it, right-click inside the terminal (or press <kbd>Ctrl</kbd> + <kbd>V</kbd>, or <kbd>Cmd</kbd> + <kbd>V</kbd> on a Mac) to paste it, and press <kbd>Enter</kbd>. Wait until it finishes before you run the next one.</p>
+<p>Check that Node.js is installed:</p><div class="cmd"><code>node --version</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div><pre class="term"><span class="term-label">What you should see</span>v22.12.0</pre>
+<p>Any number starting with <code>v</code> is fine. If it says "not recognized" or "command not found", go back to step 1 and restart your computer.</p></div></li>
+<li class="step" id="step-3"><div class="num" aria-hidden="true">3</div><div class="step-body"><h2>Create your free Instabox account</h2><div class="cmd"><code>npx instabox@latest</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
+<p>If it asks <i>"Ok to proceed?"</i>, type <code>y</code> and press <kbd>Enter</kbd>. Your browser opens the Instabox sign-in page. If it doesn't, the terminal shows the address and a code:</p>
+<pre class="term"><span class="term-label">What you should see</span>Sign in to instabox: open https://auth.instabox.sh/device
+and enter the code ABCD-EFGH
+The code expires in 5 minutes.</pre>
+<ol><li>Sign up with Google, GitHub or email.</li><li>Enter the code if it's asked for. The terminal then says <b>signed in as</b> followed by your name.</li><li>Open <a href="https://dashboard.instabox.sh/card">dashboard.instabox.sh/card</a> and add a card. The free plan needs one but <b>doesn't charge it</b>. Your bank may ask you to confirm it.</li></ol></div></li>
+<li class="step" id="step-4"><div class="num" aria-hidden="true">4</div><div class="step-body"><h2>Create your cloud computer</h2><div class="cmd"><code>npx instabox@latest create --name kochukunj</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
+<p>This takes about a minute. On the free plan it's a Linux computer with 4 processors and 8&nbsp;GB of memory.</p>
+<pre class="term"><span class="term-label">What you should see</span>Creating kochukunj: queued
+  running (booting)
+  succeeded
+NAME       STATE    TEMPLATE       CREATED
+kochukunj  Running  agent-browser  13:34</pre></div></li>
+<li class="step" id="step-5"><div class="num" aria-hidden="true">5</div><div class="step-body"><h2>Install KochuKunj on it, with one command</h2><div class="cmd"><code>npx instabox@latest exec kochukunj -- sh -lc &quot;curl -fsSL https://kochukunj.com/instabox.sh | sh&quot;</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
+<p>This downloads KochuKunj onto your cloud computer, checks that the download is genuine, and sets it to keep running even when you disconnect. It takes under a minute. This is exactly what it showed when we tested it:</p>
+<pre class="term"><span class="term-label">What you should see</span>==&gt; Installing KochuKunj
+==&gt; Downloading kochukunj-linux-x64 (latest)
+==&gt; Checksum OK
+==&gt; Installed ~/.local/bin/kochukunj
+==&gt; Running as a user service (systemctl --user status kochukunj)
+==&gt; Add ~/.local/bin to your PATH to use the kochukunj command: export PATH=&quot;~/.local/bin:$PATH&quot;
+
+  KochuKunj is installed. Open http://127.0.0.1:8787 in your browser.
+
+  Next: add a model key (menu → Providers and keys), or pick &quot;Ollama (local models)&quot;
+  when you create an agent. Pair your phone from the menu → Pair phone.
+  Update: run this installer again.   Remove: … | sh -s -- --uninstall
+
+  ✅ KochuKunj is running on this Instabox machine.
+
+  Now, on YOUR computer, run:   npx instabox@latest port-forward kochukunj 8787:8787
+  keep that window open, and open http://127.0.0.1:8787 in your browser.</pre></div></li>
+<li class="step" id="step-6"><div class="num" aria-hidden="true">6</div><div class="step-body"><h2>Open KochuKunj in your browser</h2><p>KochuKunj has no password of its own, so it never gets a public web address. Instead, you open a <b>private tunnel</b> from your computer to it. Run:</p>
+<div class="cmd"><code>npx instabox@latest port-forward kochukunj 8787:8787</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
+<p><b>Leave this window open</b>, minimised if you like. The tunnel closes when the window does.</p>
+<p>Now open <a href="http://127.0.0.1:8787">http://127.0.0.1:8787</a> in your browser:</p>
+<figure><img src="kochukunj-first-open.png" width="1440" height="900" alt="KochuKunj open in the browser for the first time: an empty sidebar saying No agents yet, and a New agent button" loading="lazy"><figcaption>KochuKunj running on the Instabox machine, opened through the tunnel.</figcaption></figure>
+<p class="warn">⚠️ <b>Never use <code>instabox port publish</code> for KochuKunj.</b> It would give KochuKunj a public web address, and anyone who found it could use your agents and your AI keys.</p></div></li>
+<li class="step" id="step-7"><div class="num" aria-hidden="true">7</div><div class="step-body"><h2>Add your AI key</h2><p>Your agents need an AI provider to think with. Create an "API key" in your provider's dashboard: <a href="https://console.anthropic.com">Anthropic (Claude)</a>, <a href="https://platform.openai.com/api-keys">OpenAI</a> or <a href="https://aistudio.google.com/apikey">Google Gemini</a>.</p>
+<ol><li>In KochuKunj, click <b>Menu</b> at the bottom left.</li><li>Click <b>Providers and keys</b>.</li><li>Paste your key next to your provider, and click <b>Save</b>.</li></ol>
+<figure><img src="providers.png" width="1440" height="900" alt="The Providers and keys window, with a Paste API key box and Save button for Anthropic, OpenAI, Google Gemini, OpenRouter, Groq and Mistral" loading="lazy"><figcaption>Keys are stored encrypted on your cloud computer and sent only to that provider.</figcaption></figure></div></li>
+<li class="step" id="step-8"><div class="num" aria-hidden="true">8</div><div class="step-body"><h2>Make your first agent</h2><ol><li>Click <b>New agent</b> at the top left.</li><li>Pick a face: a Kerala character, or build a mascot.</li><li>Give it a <b>Name</b>, choose the provider you added a key for, and click <b>Create</b>.</li><li>Type a message, such as <i>"Hello! What can you do?"</i>, and press <kbd>Enter</kbd>.</li></ol>
+<figure><img src="new-agent.png" width="1440" height="900" alt="The New agent panel: a mascot preview, shape, expression and colour choices, a Name box, and Create and Cancel buttons" loading="lazy"><figcaption>The New agent panel.</figcaption></figure>
+<p class="done">🎉 That's it. KochuKunj is running in the cloud.</p></div></li>
+  </ol>
+
+  <section class="after">
+    <h2>Using it day to day</h2>
+    <h3>Opening KochuKunj again later</h3>
+    <p>Open a terminal and run step 6 again, then go to <a href="http://127.0.0.1:8787">127.0.0.1:8787</a>.</p>
+    <h3>When your cloud computer sleeps</h3>
+    <p>On the free plan it pauses after <b>30 minutes</b> without use. Your agents and chats are kept, and running any command wakes it up. If KochuKunj won't open, run:</p>
+    <div class="cmd"><code>npx instabox@latest start kochukunj</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
+    <p>A free cloud computer runs for 2 hours at a time, and up to 8 hours while you're using it. After that it rests for 5 to 20 minutes. Paid Instabox plans don't have these limits.</p>
+    <h3>Updating KochuKunj</h3>
+    <p>KochuKunj shows a small banner when a new version is out. To update, run step 5 again. Your agents and chats are kept.</p>
+    <h3>Removing everything</h3>
+    <p>This deletes the cloud computer with <b>all</b> its agents and chats, and can't be undone:</p>
+    <div class="cmd"><code>npx instabox@latest rm kochukunj</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
+  </section>
+
+  <section class="trouble">
+    <h2>If something goes wrong</h2>
+    <table><thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row"><code>node</code> or <code>npx</code> is "not recognized" or "command not found"</th><td>Install Node.js again (step 1), then restart your computer.</td></tr><tr><th scope="row">Windows says <i>"running scripts is disabled on this system"</i></th><td>Run this once, type <code>Y</code> and press <kbd>Enter</kbd>, then try again:<div class="cmd"><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></td></tr><tr><th scope="row"><code>create</code> says <code>card_required</code></th><td>Add a card at <a href="https://dashboard.instabox.sh/card">dashboard.instabox.sh/card</a> (step 3), then run step 4 again.</td></tr><tr><th scope="row"><a href="http://127.0.0.1:8787">127.0.0.1:8787</a> doesn't load</th><td>Check that the step 6 window is still open. If the cloud computer was asleep, wake it with the command below, then run step 6 again.<div class="cmd"><code>npx instabox@latest start kochukunj</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></td></tr><tr><th scope="row">Port 8787 is already in use on your computer</th><td>Use another number, then open <a href="http://127.0.0.1:9000">127.0.0.1:9000</a>.<div class="cmd"><code>npx instabox@latest port-forward kochukunj 9000:8787</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></td></tr><tr><th scope="row">KochuKunj stopped after the cloud computer restarted</th><td>Run step 5 again. It's safe to repeat, and it keeps your agents and chats.</td></tr><tr><th scope="row">You want to see what KochuKunj is doing</th><td><div class="cmd"><code>npx instabox@latest exec kochukunj -- sh -lc &quot;journalctl --user -u kochukunj -n 50&quot;</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></td></tr><tr><th scope="row">An agent doesn't answer</th><td>Check your key in <b>Menu</b>, then <b>Providers and keys</b>, and that your provider account has credit.</td></tr></tbody></table>
+    <p>Still stuck? <a href="https://github.com/AbyvargheseMandapathel/kochukunj/issues">Report a problem</a>. Say which step you're on and paste what the terminal showed, but <b>never paste your API key</b>.</p>
+  </section>
+
+  <section class="phone">
+    <h2>Optional, for advanced users: use it from your phone</h2>
+    <p>The KochuKunj Android app can reach your cloud computer from anywhere, end-to-end encrypted, without a tunnel. This needs <b>KochuKunj Remote</b>, two small servers you host yourself. See <a href="https://github.com/AbyvargheseMandapathel/kochukunj/blob/main/deploy/README.md">how to set them up</a> and <a href="https://github.com/AbyvargheseMandapathel/kochukunj/blob/main/scripts/deploy-instabox.sh">the Instabox phone setup script</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="foot-logo" href="/"><img src="/logo.svg" alt="" width="44" height="44" loading="lazy"> KochuKunj</a>
+        <p>All your AI agents, working together on your own computer.</p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div><h3>Download</h3><a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/KochuKunj-windows-x64-setup.exe">Windows</a><a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/kochukunj-linux-x64.tar.gz">Linux</a><a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/kochukunj-android.apk">Android</a></div>
+        <div><h3>Guides</h3><a href="/guides/instabox/">Run in the cloud (Instabox)</a></div>
+        <div><h3>Project</h3><a href="https://github.com/AbyvargheseMandapathel/kochukunj">Source code</a><a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases">Releases</a><a href="https://github.com/AbyvargheseMandapathel/kochukunj/issues">Report a problem</a></div>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>Made by <a href="https://github.com/AbyvargheseMandapathel">Aby Varghese Mandapathel</a></span>
+      <a href="https://github.com/AbyvargheseMandapathel/kochukunj/blob/main/LICENSE">Free and open source, AGPL-3.0</a>
+    </div>
+  </div>
+</footer>
+<script>
+document.querySelectorAll(".copy").forEach(function (b) {
+  b.addEventListener("click", function () {
+    navigator.clipboard.writeText(b.previousElementSibling.textContent).then(function () {
+      b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>
