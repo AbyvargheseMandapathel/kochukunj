@@ -3,11 +3,14 @@ import '../net/connection.dart';
 import '../net/direct.dart';
 import '../net/credentials.dart';
 import '../net/push.dart';
+import '../net/updater.dart';
 import 'agents_screen.dart';
 import 'pair_screen.dart';
 import 'lock.dart';
 import 'splash.dart';
 import 'theme.dart';
+
+final messengerKey = GlobalKey<ScaffoldMessengerState>();
 
 class KochuKunjApp extends StatelessWidget {
   const KochuKunjApp({super.key});
@@ -16,6 +19,7 @@ class KochuKunjApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'KochuKunj',
+      scaffoldMessengerKey: messengerKey,
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
@@ -47,6 +51,7 @@ class _RootState extends State<Root> with WidgetsBindingObserver {
       if (!mounted) return;
       setState(() {
         _loading = false;
+        Updater.check(messengerKey);
         if (c != null) _attach(c);
       });
     });
