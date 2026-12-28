@@ -122,6 +122,8 @@ h1 img { width: 1.02em; height: 1.02em; border-radius: 50%; box-shadow: 0 0 0 .0
 .download { display: grid; justify-items: center; text-align: center; padding-block: clamp(5rem, 10vw, 8rem); }
 .download img { border-radius: 28px; margin-bottom: 1.75rem; }
 .download p { max-width: 32em; margin: 1rem 0 2rem; font-size: 1.25rem; text-wrap: balance; }
+.download .small { font-size: 1rem; margin: 1.5rem 0 0; }
+.download .small a { text-decoration: underline; }
 
 /* Footer */
 footer { background: var(--red); color: var(--cream); padding-block: clamp(3.5rem, 8vw, 6rem) 2rem; }
