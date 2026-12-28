@@ -27,6 +27,7 @@
     <a class="brand" href="/"><img src="/logo.svg" width="36" height="36" alt="">KochuKunj</a>
     <nav aria-label="Main">
       <a class="nav-link" href="/#features">Features</a>
+      <a class="nav-link" href="/guides/">Guides</a>
       <a class="nav-link" href="/#github">GitHub</a>
       <a class="btn btn-small" href="/#download">Download</a>
     </nav>
@@ -125,8 +126,16 @@ kochukunj  Running  agent-browser  13:34</pre></div></li>
   </section>
 
   <section class="phone">
-    <h2>Optional, for advanced users: use it from your phone</h2>
-    <p>The KochuKunj Android app can reach your cloud computer from anywhere, end-to-end encrypted, without a tunnel. This needs <b>KochuKunj Remote</b>, two small servers you host yourself. See <a href="https://github.com/AbyvargheseMandapathel/kochukunj/blob/main/deploy/README.md">how to set them up</a> and <a href="https://github.com/AbyvargheseMandapathel/kochukunj/blob/main/scripts/deploy-instabox.sh">the Instabox phone setup script</a>.</p>
+    <h2>Use it from your phone</h2>
+    <p>Chat with your agents and approve what they do from your Android phone, from anywhere. Your phone and your cloud computer talk end-to-end encrypted, and nobody in between can read your chats.</p>
+    <ol>
+      <li>On your phone, download and install <a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/kochukunj-android.apk">the KochuKunj Android app</a>. If your phone asks, allow installing apps from your browser.</li>
+      <li>In KochuKunj in your browser, click <b>Menu</b>, then <b>Pair phone</b>.</li>
+      <li>Type your email and click <b>Send code</b>. Type the 6-digit code from the email, and click <b>Sign in</b>.</li>
+      <li>Click <b>Show pairing code</b>. A QR code appears.</li>
+      <li>Open the app on your phone. Its camera opens: point it at the QR code.</li>
+    </ol>
+    <p>That's it: your phone stays connected even when the browser tab and the tunnel are closed.</p>
   </section>
 </main>
 
@@ -139,7 +148,7 @@ kochukunj  Running  agent-browser  13:34</pre></div></li>
       </div>
       <nav class="foot-cols" aria-label="Footer">
         <div><h3>Download</h3><a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/KochuKunj-windows-x64-setup.exe">Windows</a><a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/kochukunj-linux-x64.tar.gz">Linux</a><a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/kochukunj-android.apk">Android</a></div>
-        <div><h3>Guides</h3><a href="/guides/instabox/">Run in the cloud (Instabox)</a></div>
+        <div><h3>Guides</h3><a href="/guides/">All guides</a><a href="/guides/instabox/">Run in the cloud (Instabox)</a></div>
         <div><h3>Project</h3><a href="https://github.com/AbyvargheseMandapathel/kochukunj">Source code</a><a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases">Releases</a><a href="https://github.com/AbyvargheseMandapathel/kochukunj/issues">Report a problem</a></div>
       </nav>
     </div>

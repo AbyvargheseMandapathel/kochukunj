@@ -192,7 +192,7 @@ async fn client(cmd: &str, o: Opts) -> anyhow::Result<()> {
             let s = api.get("/api/remote/status").await?;
             let str_of = |k: &str| s.get(k).and_then(|v| v.as_str()).unwrap_or("").to_string();
             println!("service     running at {}", api.base);
-            println!("remote      {}", if s["configured"] == true { "configured" } else { "not configured (set KOCHUKUNJ_ACCOUNT_URL and KOCHUKUNJ_SIGNAL_URL, or pass them to signin)" });
+            println!("remote      {}", if s["configured"] == true { "configured" } else { "not configured" });
             println!("signed in   {}", if s["signed_in"] == true { format!("yes ({})", str_of("email")) } else { "no".into() });
             println!("vault       {}", if s["can_store"] == true { "encrypted" } else { "unavailable" });
             let link = &s["link"];

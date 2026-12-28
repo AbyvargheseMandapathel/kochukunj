@@ -31,6 +31,14 @@ Before you start, you need a computer (Windows, macOS or Linux), a bank card for
 7. **Add your AI key:** go to **Menu**, then **Providers and keys**, paste your key and click **Save**.
 8. **Make your first agent:** click **New agent**, give it a name, pick your provider, click **Create**, and say hello.
 
+## Use it from your phone
+
+1. Install the [KochuKunj Android app](https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/kochukunj-android.apk).
+2. In KochuKunj, go to **Menu**, then **Pair phone**. Type your email, click **Send code**, enter the 6-digit code from the email, and click **Sign in**.
+3. Click **Show pairing code**, open the app on your phone, and point its camera at the QR code.
+
+The phone and the cloud computer are connected end-to-end encrypted, through KochuKunj's servers at kochukunj.com.
+
 ## Day to day
 
 | To do this | Do this |

@@ -23,7 +23,12 @@ impl Mailer for ResendMailer {
         tokio::spawn(async move {
             match http.post(url).bearer_auth(key).json(&body).send().await {
                 Ok(r) if r.status().is_success() => {}
-                Ok(r) => eprintln!("mail: the provider refused the message for {to}: HTTP {}", r.status()),
+                Ok(r) => {
+                    // The provider's own reason (e.g. an unverified sender domain), never the code or the key.
+                    let status = r.status();
+                    let why: String = r.text().await.unwrap_or_default().chars().take(300).collect();
+                    eprintln!("mail: the provider refused the message for {to}: HTTP {status}: {why}");
+                }
                 Err(e) => eprintln!("mail: could not send to {to}: {e}"),
             }
         });
