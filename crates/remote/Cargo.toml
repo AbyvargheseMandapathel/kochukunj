@@ -1,6 +1,6 @@
 [package]
 name = "kochukunj-remote"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 license.workspace = true
 description = "KochuKunj Remote: host and device identity, Team API framing and mutual authentication (transport-independent)"

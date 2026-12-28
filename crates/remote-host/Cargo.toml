@@ -1,6 +1,6 @@
 [package]
 name = "kochukunj-remote-host"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 license.workspace = true
 description = "Desktop side of KochuKunj Remote: connects to Signal, authenticates phones, serves an allowlisted slice of the local API"
