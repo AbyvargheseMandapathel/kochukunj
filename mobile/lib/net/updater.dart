@@ -57,7 +57,7 @@ class Updater {
     final m = messenger.currentState;
     final progress = ValueNotifier<String>('Starting download…');
     m?.showSnackBar(SnackBar(duration: const Duration(minutes: 10),
-        content: ValueListenableBuilder<String>(valueListenable: progress, builder: (_, v, __) => Text(v))));
+        content: ValueListenableBuilder<String>(valueListenable: progress, builder: (_, v, _) => Text(v))));
     OtaUpdate().execute(url, destinationFilename: _asset).listen((e) {
       switch (e.status) {
         case OtaStatus.DOWNLOADING: progress.value = 'Downloading update… ${e.value ?? ''}%';
