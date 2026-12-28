@@ -28,7 +28,7 @@ fn run(cmd: &str, o: Opts) -> anyhow::Result<()> {
         "help" | "-h" | "--help" => { print!("{}", HELP); Ok(()) }
         "version" | "--version" => { println!("kochukunj {}", env!("CARGO_PKG_VERSION")); Ok(()) }
         "serve" => serve(o),
-        "status" | "signin" | "pair" | "devices" | "revoke" | "signout" => {
+        "status" | "signin" | "pair" | "devices" | "revoke" | "signout" | "key" | "agent" | "agents" => {
             tokio::runtime::Builder::new_current_thread().enable_all().build()?.block_on(client(cmd, o))
         }
         other => anyhow::bail!("unknown command `{other}`. Run `kochukunj help`."),
@@ -46,6 +46,10 @@ Usage:
   kochukunj devices
   kochukunj revoke DEVICE_ID
   kochukunj signout
+  kochukunj key PROVIDER         save an API key (asks for it; anthropic, openai, gemini, openrouter, groq, mistral…)
+  kochukunj agent --name NAME [--provider PROVIDER] [--model MODEL]
+                                 make an agent (provider default: anthropic). It starts on Ask first.
+  kochukunj agents               list your agents
 
 Environment:
   KOCHUKUNJ_DATA_DIR    data folder (default: $XDG_DATA_HOME/kochukunj or ~/.local/share/kochukunj; on Windows %LOCALAPPDATA%\\KochuKunj\\data)
@@ -244,6 +248,39 @@ async fn client(cmd: &str, o: Opts) -> anyhow::Result<()> {
             let id = o.positional().ok_or_else(|| anyhow::anyhow!("usage: kochukunj revoke DEVICE_ID (see `kochukunj devices`)"))?;
             api.call(reqwest::Method::DELETE, &format!("/api/remote/devices/{id}"), None).await?;
             println!("Removed {id}.");
+        }
+        "key" => {
+            let id = o.positional().cloned().ok_or_else(|| anyhow::anyhow!("usage: kochukunj key PROVIDER   (for example: kochukunj key anthropic)"))?;
+            let list = api.get("/api/credentials").await?;
+            let known: Vec<String> = list["providers"].as_array().into_iter().flatten().filter_map(|p| p["id"].as_str().map(str::to_string)).collect();
+            if !known.contains(&id) { anyhow::bail!("unknown provider `{id}`. Choose one of: {}", known.join(", ")); }
+            // Read the key from the keyboard (or a pipe), never from the command line, so it stays out of shell history.
+            print!("Paste your {id} API key and press Enter: ");
+            std::io::stdout().flush()?;
+            let mut k = String::new();
+            std::io::stdin().read_line(&mut k)?;
+            let k = k.trim();
+            if k.is_empty() { anyhow::bail!("no key given"); }
+            api.call(reqwest::Method::PUT, &format!("/api/credentials/{id}"), Some(serde_json::json!({"key": k}))).await?;
+            println!("Saved. It is stored encrypted on this machine and sent only to {id}.");
+        }
+        "agent" => {
+            let name = o.get("name").ok_or_else(|| anyhow::anyhow!("usage: kochukunj agent --name NAME [--provider PROVIDER] [--model MODEL]"))?;
+            let provider = o.get("provider").unwrap_or_else(|| "anthropic".into());
+            let (backend, command) = if provider == "anthropic" { ("anthropic", String::new()) } else { ("openai-compat", provider.clone()) };
+            let mut body = serde_json::json!({"name": name, "backend": backend, "command": command, "access": "ask"});
+            if let Some(m) = o.get("model") { body["model"] = m.into(); }
+            let a = api.post("/api/agents", body).await?;
+            println!("Made {} on {provider}. Open the KochuKunj app on your phone to chat with it.", a["name"].as_str().unwrap_or(&name));
+        }
+        "agents" => {
+            let list = api.get("/api/agents").await?;
+            let items = list.as_array().cloned().unwrap_or_default();
+            if items.is_empty() { println!("No agents yet. Make one with: kochukunj agent --name Helper"); }
+            for a in items {
+                let via = a["command"].as_str().filter(|c| !c.is_empty() && a["backend"] == "openai-compat").or(a["backend"].as_str()).unwrap_or("");
+                println!("{}  ({via})", a["name"].as_str().unwrap_or("?"));
+            }
         }
         "signout" => {
             api.post("/api/remote/signout", serde_json::json!({})).await?;

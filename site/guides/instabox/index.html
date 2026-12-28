@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Run KochuKunj in the cloud with Instabox: step-by-step guide</title>
-<meta name="description" content="Set up KochuKunj on a free Instabox cloud computer in about 15 minutes. Every step explained, with real screenshots. No coding needed.">
+<meta name="description" content="Run KochuKunj on a free Instabox cloud computer and use your AI agents from your Android phone. Every step explained. No coding needed.">
 <link rel="canonical" href="https://kochukunj.com/guides/instabox/">
 <meta name="theme-color" content="#d92638">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="KochuKunj">
 <meta property="og:url" content="https://kochukunj.com/guides/instabox/">
 <meta property="og:title" content="Run KochuKunj in the cloud with Instabox">
-<meta property="og:description" content="Every step explained, with real screenshots. No coding needed.">
+<meta property="og:description" content="Use your AI agents from your phone, running on a free cloud computer. Every step explained. No coding needed.">
 <meta property="og:image" content="https://kochukunj.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -35,8 +35,8 @@
   <div class="wrap guide-intro">
     <p class="eyebrow">Guide · No coding needed</p>
     <h1 class="guide-title">Run KochuKunj in the cloud with Instabox</h1>
-    <p>KochuKunj runs on a free cloud computer instead of your laptop, and you use it from your browser. Your agents keep their work even when your laptop is closed.</p>
-    <ul class="facts"><li>⏱ About 15 minutes</li><li>💸 Free plan (a card is needed, not charged)</li><li>🖥 Windows, Mac or Linux</li></ul>
+    <p>KochuKunj runs on a free cloud computer, and you use it from the KochuKunj app on your Android phone. Your agents keep their work even when your laptop is closed.</p>
+    <ul class="facts"><li>⏱ About 15 minutes</li><li>💸 Free plan (a card is needed, not charged)</li><li>📱 Android phone + any computer</li></ul>
   </div>
 </div>
 
@@ -44,9 +44,10 @@
   <section class="before">
     <h2>Before you start, you need</h2>
     <ul>
-      <li><b>A computer</b> with Windows, macOS or Linux, and internet.</li>
+      <li><b>A computer</b> with Windows, macOS or Linux, and internet, for the set-up.</li>
+      <li><b>An Android phone</b>, where you'll chat with your agents.</li>
       <li><b>A bank card</b>, which Instabox asks for even on the free plan. It isn't charged.</li>
-      <li><b>An AI key</b> from Anthropic, OpenAI or Google Gemini. You'll add it at step 7.</li>
+      <li><b>An AI key</b> from Anthropic, OpenAI or Google Gemini. You'll add it at step 8.</li>
     </ul>
   </section>
 
@@ -72,48 +73,56 @@ The code expires in 5 minutes.</pre>
 NAME       STATE    TEMPLATE       CREATED
 kochukunj  Running  agent-browser  13:34</pre></div></li>
 <li class="step" id="step-5"><div class="num" aria-hidden="true">5</div><div class="step-body"><h2>Install KochuKunj on it, with one command</h2><div class="cmd"><code>npx instabox@latest exec kochukunj -- sh -lc &quot;curl -fsSL https://kochukunj.com/instabox.sh | sh&quot;</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
-<p>This downloads KochuKunj onto your cloud computer, checks that the download is genuine, and sets it to keep running even when you disconnect. It takes under a minute. This is exactly what it showed when we tested it:</p>
+<p>This downloads KochuKunj onto your cloud computer, checks that the download is genuine, and keeps it running even after you disconnect. It takes under a minute. You'll see something like this:</p>
 <pre class="term"><span class="term-label">What you should see</span>==&gt; Installing KochuKunj
 ==&gt; Downloading kochukunj-linux-x64 (latest)
 ==&gt; Checksum OK
 ==&gt; Installed ~/.local/bin/kochukunj
 ==&gt; Running as a user service (systemctl --user status kochukunj)
-==&gt; Add ~/.local/bin to your PATH to use the kochukunj command: export PATH=&quot;~/.local/bin:$PATH&quot;
-
-  KochuKunj is installed. Open http://127.0.0.1:8787 in your browser.
-
-  Next: add a model key (menu → Providers and keys), or pick &quot;Ollama (local models)&quot;
-  when you create an agent. Pair your phone from the menu → Pair phone.
-  Update: run this installer again.   Remove: … | sh -s -- --uninstall
 
   ✅ KochuKunj is running on this Instabox machine.
 
-  Now, on YOUR computer, run:   npx instabox@latest port-forward kochukunj 8787:8787
-  keep that window open, and open http://127.0.0.1:8787 in your browser.</pre></div></li>
-<li class="step" id="step-6"><div class="num" aria-hidden="true">6</div><div class="step-body"><h2>Open KochuKunj in your browser</h2><p>KochuKunj has no password of its own, so it never gets a public web address. Instead, you open a <b>private tunnel</b> from your computer to it. Run:</p>
-<div class="cmd"><code>npx instabox@latest port-forward kochukunj 8787:8787</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
-<p><b>Leave this window open</b>, minimised if you like. The tunnel closes when the window does.</p>
-<p>Now open <a href="http://127.0.0.1:8787">http://127.0.0.1:8787</a> in your browser:</p>
-<figure><img src="kochukunj-first-open.png" width="1440" height="900" alt="KochuKunj open in the browser for the first time: an empty sidebar saying No agents yet, and a New agent button" loading="lazy"><figcaption>KochuKunj running on the Instabox machine, opened through the tunnel.</figcaption></figure>
-<p class="warn">⚠️ <b>Never use <code>instabox port publish</code> for KochuKunj.</b> It would give KochuKunj a public web address, and anyone who found it could use your agents and your AI keys.</p></div></li>
-<li class="step" id="step-7"><div class="num" aria-hidden="true">7</div><div class="step-body"><h2>Add your AI key</h2><p>Your agents need an AI provider to think with. Create an "API key" in your provider's dashboard: <a href="https://console.anthropic.com">Anthropic (Claude)</a>, <a href="https://platform.openai.com/api-keys">OpenAI</a> or <a href="https://aistudio.google.com/apikey">Google Gemini</a>.</p>
-<ol><li>In KochuKunj, click <b>Menu</b> at the bottom left.</li><li>Click <b>Providers and keys</b>.</li><li>Paste your key next to your provider, and click <b>Save</b>.</li></ol>
-<figure><img src="providers.png" width="1440" height="900" alt="The Providers and keys window, with a Paste API key box and Save button for Anthropic, OpenAI, Google Gemini, OpenRouter, Groq and Mistral" loading="lazy"><figcaption>Keys are stored encrypted on your cloud computer and sent only to that provider.</figcaption></figure></div></li>
-<li class="step" id="step-8"><div class="num" aria-hidden="true">8</div><div class="step-body"><h2>Make your first agent</h2><ol><li>Click <b>New agent</b> at the top left.</li><li>Pick a face: a Kerala character, or build a mascot.</li><li>Give it a <b>Name</b>, choose the provider you added a key for, and click <b>Create</b>.</li><li>Type a message, such as <i>"Hello! What can you do?"</i>, and press <kbd>Enter</kbd>.</li></ol>
-<figure><img src="new-agent.png" width="1440" height="900" alt="The New agent panel: a mascot preview, shape, expression and colour choices, a Name box, and Create and Cancel buttons" loading="lazy"><figcaption>The New agent panel.</figcaption></figure>
-<p class="done">🎉 That's it. KochuKunj is running in the cloud.</p></div></li>
+  Next, connect to it:   npx instabox@latest ssh kochukunj
+  then add your AI key:  kochukunj key anthropic
+  make an agent:         kochukunj agent --name Helper
+  and pair your phone:   kochukunj signin --email you@example.com   then   kochukunj pair</pre></div></li>
+<li class="step" id="step-6"><div class="num" aria-hidden="true">6</div><div class="step-body"><h2>Install the KochuKunj app on your phone</h2><p>You'll use KochuKunj from your Android phone.</p>
+<ol><li>On your phone, open <a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/kochukunj-android.apk">kochukunj.com → Download → Android</a> and download the app.</li><li>Open the downloaded file and tap <b>Install</b>. If your phone asks, allow installing apps from your browser.</li><li>Open the app. It shows <b>"Hi, I'm KochuKunj!"</b> and a camera view. Leave it open for step 10.</li></ol></div></li>
+<li class="step" id="step-7"><div class="num" aria-hidden="true">7</div><div class="step-body"><h2>Connect to your cloud computer</h2><p>Back on your computer, run:</p>
+<div class="cmd"><code>npx instabox@latest ssh kochukunj</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
+<p>The text before your cursor changes. You're now typing <b>on the cloud computer</b>. Steps 8 to 10 run there.</p></div></li>
+<li class="step" id="step-8"><div class="num" aria-hidden="true">8</div><div class="step-body"><h2>Add your AI key</h2><p>Your agents need an AI provider to think with. Create an "API key" in your provider's dashboard: <a href="https://console.anthropic.com">Anthropic (Claude)</a>, <a href="https://platform.openai.com/api-keys">OpenAI</a> or <a href="https://aistudio.google.com/apikey">Google Gemini</a>. Then run the line for your provider:</p>
+<div class="cmd"><code>kochukunj key anthropic</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
+<p>For OpenAI use <code>kochukunj key openai</code>, and for Gemini <code>kochukunj key gemini</code>. When it asks, paste your key and press <kbd>Enter</kbd>:</p>
+<pre class="term"><span class="term-label">What you should see</span>Paste your anthropic API key and press Enter:
+Saved. It is stored encrypted on this machine and sent only to anthropic.</pre></div></li>
+<li class="step" id="step-9"><div class="num" aria-hidden="true">9</div><div class="step-body"><h2>Make your first agent</h2><div class="cmd"><code>kochukunj agent --name Helper</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
+<pre class="term"><span class="term-label">What you should see</span>Made Helper on anthropic. Open the KochuKunj app on your phone to chat with it.</pre>
+<p>If your key is for OpenAI or Gemini, add <code>--provider openai</code> or <code>--provider gemini</code> to the end. New agents start on <b>Ask first</b>: they ask on your phone before they do anything important.</p></div></li>
+<li class="step" id="step-10"><div class="num" aria-hidden="true">10</div><div class="step-body"><h2>Pair your phone</h2><p>Sign this cloud computer in with your email. Put your own email address in place of <code>you@example.com</code>:</p>
+<div class="cmd"><code>kochukunj signin --email you@example.com</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
+<p>It emails you a 6-digit code. Type it in and press <kbd>Enter</kbd>:</p>
+<pre class="term"><span class="term-label">What you should see</span>We emailed a code to you@example.com. Code: 123456
+Signed in. Run `kochukunj pair` to connect your phone.</pre>
+<p>Now show the pairing code:</p>
+<div class="cmd"><code>kochukunj pair</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
+<p>A big <b>QR code</b> appears in the terminal. Point your phone's KochuKunj app at it. In a few seconds, the app shows your agents.</p>
+<p class="tip">The QR code works for 2 minutes. If it has expired, or won't scan, run <code>kochukunj pair</code> again. Make the terminal window bigger, or try <code>kochukunj pair --light</code> if your terminal has a white background.</p>
+<p>All done here. Leave the cloud computer:</p><div class="cmd"><code>exit</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
+<p class="done">🎉 That's it. Open the KochuKunj app, tap <b>Helper</b> and say hello.</p></div></li>
   </ol>
 
   <section class="after">
     <h2>Using it day to day</h2>
-    <h3>Opening KochuKunj again later</h3>
-    <p>Open a terminal and run step 6 again, then go to <a href="http://127.0.0.1:8787">127.0.0.1:8787</a>.</p>
+    <p>Open the KochuKunj app on your phone and chat. Agents ask on your phone before they do anything important; tap <b>Allow</b> or <b>Deny</b>.</p>
     <h3>When your cloud computer sleeps</h3>
-    <p>On the free plan it pauses after <b>30 minutes</b> without use. Your agents and chats are kept, and running any command wakes it up. If KochuKunj won't open, run:</p>
+    <p>On Instabox's free plan, the cloud computer pauses after <b>30 minutes</b> without use, and runs for at most 2 to 8 hours at a time. While it's paused, your phone can't reach it. Your agents, chats and pairing are all kept. To wake it, run this on your computer:</p>
     <div class="cmd"><code>npx instabox@latest start kochukunj</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
-    <p>A free cloud computer runs for 2 hours at a time, and up to 8 hours while you're using it. After that it rests for 5 to 20 minutes. Paid Instabox plans don't have these limits.</p>
+    <p>Your phone reconnects by itself. To keep it awake all the time, a paid Instabox plan lets you turn the pause off.</p>
+    <h3>More agents</h3>
+    <p>Connect (step 7) and run <code>kochukunj agent --name Writer</code> with any name. See them all with <code>kochukunj agents</code>.</p>
     <h3>Updating KochuKunj</h3>
-    <p>KochuKunj shows a small banner when a new version is out. To update, run step 5 again. Your agents and chats are kept.</p>
+    <p>Run step 5 again. Your agents, chats and pairing are kept.</p>
     <h3>Removing everything</h3>
     <p>This deletes the cloud computer with <b>all</b> its agents and chats, and can't be undone:</p>
     <div class="cmd"><code>npx instabox@latest rm kochukunj</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
@@ -121,21 +130,15 @@ kochukunj  Running  agent-browser  13:34</pre></div></li>
 
   <section class="trouble">
     <h2>If something goes wrong</h2>
-    <table><thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row"><code>node</code> or <code>npx</code> is "not recognized" or "command not found"</th><td>Install Node.js again (step 1), then restart your computer.</td></tr><tr><th scope="row">Windows says <i>"running scripts is disabled on this system"</i></th><td>Run this once, type <code>Y</code> and press <kbd>Enter</kbd>, then try again:<div class="cmd"><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></td></tr><tr><th scope="row"><code>create</code> says <code>card_required</code></th><td>Add a card at <a href="https://dashboard.instabox.sh/card">dashboard.instabox.sh/card</a> (step 3), then run step 4 again.</td></tr><tr><th scope="row"><a href="http://127.0.0.1:8787">127.0.0.1:8787</a> doesn't load</th><td>Check that the step 6 window is still open. If the cloud computer was asleep, wake it with the command below, then run step 6 again.<div class="cmd"><code>npx instabox@latest start kochukunj</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></td></tr><tr><th scope="row">Port 8787 is already in use on your computer</th><td>Use another number, then open <a href="http://127.0.0.1:9000">127.0.0.1:9000</a>.<div class="cmd"><code>npx instabox@latest port-forward kochukunj 9000:8787</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></td></tr><tr><th scope="row">KochuKunj stopped after the cloud computer restarted</th><td>Run step 5 again. It's safe to repeat, and it keeps your agents and chats.</td></tr><tr><th scope="row">You want to see what KochuKunj is doing</th><td><div class="cmd"><code>npx instabox@latest exec kochukunj -- sh -lc &quot;journalctl --user -u kochukunj -n 50&quot;</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></td></tr><tr><th scope="row">An agent doesn't answer</th><td>Check your key in <b>Menu</b>, then <b>Providers and keys</b>, and that your provider account has credit.</td></tr></tbody></table>
+    <table><thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row"><code>node</code> or <code>npx</code> is "not recognized" or "command not found"</th><td>Install Node.js again (step 1), then restart your computer.</td></tr><tr><th scope="row">Windows says <i>"running scripts is disabled on this system"</i></th><td>Run this once, type <code>Y</code> and press <kbd>Enter</kbd>, then try again:<div class="cmd"><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></td></tr><tr><th scope="row"><code>create</code> says <code>card_required</code></th><td>Add a card at <a href="https://dashboard.instabox.sh/card">dashboard.instabox.sh/card</a> (step 3), then run step 4 again.</td></tr><tr><th scope="row"><code>kochukunj</code>: "command not found"</th><td>Leave with <code>exit</code> and connect again (step 7). If it still happens, run step 5 again.</td></tr><tr><th scope="row">The sign-in code email doesn't arrive</th><td>Wait a minute and check your spam folder. It comes from <b>kochukunj.otp@kuttiengineer.com</b>. Then run the <code>signin</code> command again.</td></tr><tr><th scope="row">The phone app says it can't reach your computer</th><td>Your cloud computer is probably asleep. Wake it from your computer:<div class="cmd"><code>npx instabox@latest start kochukunj</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></td></tr><tr><th scope="row">You want to see what KochuKunj is doing</th><td><div class="cmd"><code>npx instabox@latest exec kochukunj -- sh -lc &quot;journalctl --user -u kochukunj -n 50&quot;</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></td></tr><tr><th scope="row">An agent doesn't answer</th><td>Check that your provider account has credit. To replace the key, connect (step 7) and run step 8 again.</td></tr></tbody></table>
     <p>Still stuck? <a href="https://github.com/AbyvargheseMandapathel/kochukunj/issues">Report a problem</a>. Say which step you're on and paste what the terminal showed, but <b>never paste your API key</b>.</p>
   </section>
 
   <section class="phone">
-    <h2>Use it from your phone</h2>
-    <p>Chat with your agents and approve what they do from your Android phone, from anywhere. Your phone and your cloud computer talk end-to-end encrypted, and nobody in between can read your chats.</p>
-    <ol>
-      <li>On your phone, download and install <a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/kochukunj-android.apk">the KochuKunj Android app</a>. If your phone asks, allow installing apps from your browser.</li>
-      <li>In KochuKunj in your browser, click <b>Menu</b>, then <b>Pair phone</b>.</li>
-      <li>Type your email and click <b>Send code</b>. Type the 6-digit code from the email, and click <b>Sign in</b>.</li>
-      <li>Click <b>Show pairing code</b>. A QR code appears.</li>
-      <li>Open the app on your phone. Its camera opens: point it at the QR code.</li>
-    </ol>
-    <p>That's it: your phone stays connected even when the browser tab and the tunnel are closed.</p>
+    <h2>Optional: use it in a browser too</h2>
+    <p>KochuKunj also has a full window with every setting. Open a private tunnel from your computer, leave that window open, and go to <a href="http://127.0.0.1:8787">127.0.0.1:8787</a>:</p>
+    <div class="cmd"><code>npx instabox@latest port-forward kochukunj 8787:8787</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
+    <p class="warn">⚠️ <b>Never use <code>instabox port publish</code> for KochuKunj.</b> It would give it a public web address, and anyone who found it could use your agents and AI keys.</p>
   </section>
 </main>
 

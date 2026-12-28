@@ -1,6 +1,6 @@
 [package]
 name = "kochukunj-server"
-version = "0.2.2"
+version = "0.2.3"
 edition = "2024"
 license.workspace = true
 description = "KochuKunj: AI agent workspace"
@@ -8,7 +8,7 @@ description = "KochuKunj: AI agent workspace"
 [dependencies]
 anyhow = "1.0.105"
 axum = "0.8.9"
-kochukunj-core = { version = "0.2.2", path = "../core" }
+kochukunj-core = { version = "0.2.3", path = "../core" }
 kochukunj-remote = { path = "../remote" }
 kochukunj-remote-host = { path = "../remote-host" }
 qrcode = { version = "0.14", default-features = false, features = ["svg"] }
