@@ -124,20 +124,20 @@ please open an issue if one does not start. Each CLI must be signed in on your m
 ### Install (one line)
 ```bash
 # macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/AbyvargheseMandapathel/kochukunj/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/KERALACODERSCAFE/kochukunj/main/scripts/install.sh | sh
 ```
 ```powershell
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/AbyvargheseMandapathel/kochukunj/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/KERALACODERSCAFE/kochukunj/main/scripts/install.ps1 | iex
 ```
 The installer downloads the latest release for your system, checks its SHA-256, installs it for your user (no admin), runs it in the background and starts it again at sign-in. Then open http://127.0.0.1:8787. Run it again to update; pass `--uninstall` (`-Uninstall` on Windows) to remove it. Your agents and chats are kept.
 
 **Read it first if you prefer** (wise with any `curl | sh`): download the script, look it over, then run it.
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/AbyvargheseMandapathel/kochukunj/main/scripts/install.sh && less install.sh && sh install.sh
+curl -fsSLO https://raw.githubusercontent.com/KERALACODERSCAFE/kochukunj/main/scripts/install.sh && less install.sh && sh install.sh
 ```
 ```powershell
-irm https://raw.githubusercontent.com/AbyvargheseMandapathel/kochukunj/main/scripts/install.ps1 -OutFile install.ps1; notepad install.ps1; .\install.ps1
+irm https://raw.githubusercontent.com/KERALACODERSCAFE/kochukunj/main/scripts/install.ps1 -OutFile install.ps1; notepad install.ps1; .\install.ps1
 ```
 Each release also lists a `.sha256` for every download, and the installers check it.
 
@@ -149,7 +149,7 @@ Each release also lists a `.sha256` for every download, and the installers check
 **Requirements:** Rust (stable), Node.js 20+, and at least one agent CLI signed in.
 
 ```bash
-git clone https://github.com/AbyvargheseMandapathel/kochukunj.git
+git clone https://github.com/KERALACODERSCAFE/kochukunj.git
 cd kochukunj
 (cd web && npm install && npm run build)
 

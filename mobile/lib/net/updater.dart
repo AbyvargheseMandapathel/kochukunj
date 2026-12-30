@@ -8,7 +8,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 /// show a banner whose button downloads the APK and hands it to Android's installer.
 /// Only the public release is requested; nothing about the user is sent.
 class Updater {
-  static const _repo = 'AbyvargheseMandapathel/kochukunj';
+  static const _repo = 'KERALACODERSCAFE/kochukunj';
   static const _asset = 'kochukunj-android.apk';
   static bool _checked = false;
 
