@@ -26,7 +26,7 @@ ask.addEventListener("click", (e) => {
 });
 
 // GitHub stars: shown only when GitHub answers; the button works without them.
-fetch("https://api.github.com/repos/AbyvargheseMandapathel/kochukunj")
+fetch("https://api.github.com/repos/KERALACODERSCAFE/kochukunj")
   .then((r) => (r.ok ? r.json() : Promise.reject()))
   .then((repo) => {
     const n = repo.stargazers_count;

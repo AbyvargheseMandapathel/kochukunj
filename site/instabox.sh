@@ -9,7 +9,7 @@
 #
 # Guide: https://kochukunj.com/guides/instabox/
 set -eu
-REPO="${KOCHUKUNJ_REPO:-AbyvargheseMandapathel/kochukunj}"
+REPO="${KOCHUKUNJ_REPO:-KERALACODERSCAFE/kochukunj}"
 say() { printf '\033[1m==>\033[0m %s\n' "$*"; }
 up() { curl -fsS http://127.0.0.1:8787/api/agents >/dev/null 2>&1; }
 

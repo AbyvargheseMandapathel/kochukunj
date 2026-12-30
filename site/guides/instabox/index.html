@@ -87,7 +87,7 @@ kochukunj  Running  agent-browser  13:34</pre></div></li>
   make an agent:         kochukunj agent --name Helper
   and pair your phone:   kochukunj signin --email you@example.com   then   kochukunj pair</pre></div></li>
 <li class="step" id="step-6"><div class="num" aria-hidden="true">6</div><div class="step-body"><h2>Install the KochuKunj app on your phone</h2><p>You'll use KochuKunj from your Android phone.</p>
-<ol><li>On your phone, open <a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/kochukunj-android.apk">kochukunj.com → Download → Android</a> and download the app.</li><li>Open the downloaded file and tap <b>Install</b>. If your phone asks, allow installing apps from your browser.</li><li>Open the app. It shows <b>"Hi, I'm KochuKunj!"</b> and a camera view. Leave it open for step 10.</li></ol></div></li>
+<ol><li>On your phone, open <a href="https://github.com/KERALACODERSCAFE/kochukunj/releases/latest/download/kochukunj-android.apk">kochukunj.com → Download → Android</a> and download the app.</li><li>Open the downloaded file and tap <b>Install</b>. If your phone asks, allow installing apps from your browser.</li><li>Open the app. It shows <b>"Hi, I'm KochuKunj!"</b> and a camera view. Leave it open for step 10.</li></ol></div></li>
 <li class="step" id="step-7"><div class="num" aria-hidden="true">7</div><div class="step-body"><h2>Connect to your cloud computer</h2><p>Back on your computer, run:</p>
 <div class="cmd"><code>npx instabox@latest ssh kochukunj</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div>
 <p>The text before your cursor changes. You're now typing <b>on the cloud computer</b>. Steps 8 to 10 run there.</p></div></li>
@@ -131,7 +131,7 @@ Signed in. Run `kochukunj pair` to connect your phone.</pre>
   <section class="trouble">
     <h2>If something goes wrong</h2>
     <table><thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row"><code>node</code> or <code>npx</code> is "not recognized" or "command not found"</th><td>Install Node.js again (step 1), then restart your computer.</td></tr><tr><th scope="row">Windows says <i>"running scripts is disabled on this system"</i></th><td>Run this once, type <code>Y</code> and press <kbd>Enter</kbd>, then try again:<div class="cmd"><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></td></tr><tr><th scope="row"><code>create</code> says <code>card_required</code></th><td>Add a card at <a href="https://dashboard.instabox.sh/card">dashboard.instabox.sh/card</a> (step 3), then run step 4 again.</td></tr><tr><th scope="row"><code>kochukunj</code>: "command not found"</th><td>Leave with <code>exit</code> and connect again (step 7). If it still happens, run step 5 again.</td></tr><tr><th scope="row">The sign-in code email doesn't arrive</th><td>Wait a minute and check your spam folder. It comes from <b>kochukunj.otp@kuttiengineer.com</b>. Then run the <code>signin</code> command again.</td></tr><tr><th scope="row">The phone app says it can't reach your computer</th><td>Your cloud computer is probably asleep. Wake it from your computer:<div class="cmd"><code>npx instabox@latest start kochukunj</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></td></tr><tr><th scope="row">You want to see what KochuKunj is doing</th><td><div class="cmd"><code>npx instabox@latest exec kochukunj -- sh -lc &quot;journalctl --user -u kochukunj -n 50&quot;</code><button type="button" class="copy" aria-label="Copy command">Copy</button></div></td></tr><tr><th scope="row">An agent doesn't answer</th><td>Check that your provider account has credit. To replace the key, connect (step 7) and run step 8 again.</td></tr></tbody></table>
-    <p>Still stuck? <a href="https://github.com/AbyvargheseMandapathel/kochukunj/issues">Report a problem</a>. Say which step you're on and paste what the terminal showed, but <b>never paste your API key</b>.</p>
+    <p>Still stuck? <a href="https://github.com/KERALACODERSCAFE/kochukunj/issues">Report a problem</a>. Say which step you're on and paste what the terminal showed, but <b>never paste your API key</b>.</p>
   </section>
 
   <section class="phone">
@@ -150,14 +150,14 @@ Signed in. Run `kochukunj pair` to connect your phone.</pre>
         <p>All your AI agents, working together on your own computer.</p>
       </div>
       <nav class="foot-cols" aria-label="Footer">
-        <div><h3>Download</h3><a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/KochuKunj-windows-x64-setup.exe">Windows</a><a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/kochukunj-linux-x64.tar.gz">Linux</a><a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/kochukunj-android.apk">Android</a></div>
+        <div><h3>Download</h3><a href="https://github.com/KERALACODERSCAFE/kochukunj/releases/latest/download/KochuKunj-windows-x64-setup.exe">Windows</a><a href="https://github.com/KERALACODERSCAFE/kochukunj/releases/latest/download/kochukunj-linux-x64.tar.gz">Linux</a><a href="https://github.com/KERALACODERSCAFE/kochukunj/releases/latest/download/kochukunj-android.apk">Android</a></div>
         <div><h3>Guides</h3><a href="/guides/">All guides</a><a href="/guides/instabox/">Run in the cloud (Instabox)</a></div>
-        <div><h3>Project</h3><a href="https://github.com/AbyvargheseMandapathel/kochukunj">Source code</a><a href="https://github.com/AbyvargheseMandapathel/kochukunj/releases">Releases</a><a href="https://github.com/AbyvargheseMandapathel/kochukunj/issues">Report a problem</a></div>
+        <div><h3>Project</h3><a href="https://github.com/KERALACODERSCAFE/kochukunj">Source code</a><a href="https://github.com/KERALACODERSCAFE/kochukunj/releases">Releases</a><a href="https://github.com/KERALACODERSCAFE/kochukunj/issues">Report a problem</a></div>
       </nav>
     </div>
     <div class="foot-bottom">
       <span>Made by <a href="https://github.com/AbyvargheseMandapathel">Aby Varghese Mandapathel</a></span>
-      <a href="https://github.com/AbyvargheseMandapathel/kochukunj/blob/main/LICENSE">Free and open source, AGPL-3.0</a>
+      <a href="https://github.com/KERALACODERSCAFE/kochukunj/blob/main/LICENSE">Free and open source, AGPL-3.0</a>
     </div>
   </div>
 </footer>

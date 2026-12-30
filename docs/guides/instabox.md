@@ -19,7 +19,7 @@ You need a computer for the set-up, an Android phone, a bank card for Instabox, 
 
 **On your phone:**
 
-6. **Install the [KochuKunj Android app](https://github.com/AbyvargheseMandapathel/kochukunj/releases/latest/download/kochukunj-android.apk)** and open it.
+6. **Install the [KochuKunj Android app](https://github.com/KERALACODERSCAFE/kochukunj/releases/latest/download/kochukunj-android.apk)** and open it.
 
 **On the cloud computer:**
 
